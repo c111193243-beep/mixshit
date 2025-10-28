@@ -1,7 +1,25 @@
-package drivesafe.net;
+package com.example.drivesafe.db;
+
+import com.google.gson.annotations.SerializedName;
 
 public class LoginResp {
-    public String access_token; // 如果後端用這個
-    public String token;        // 或者用這個
-    public String token_type;   // 例如 "bearer"
+    // 支援後端各種常見鍵名：access_token / token / jwt / accessToken / access-token
+    @SerializedName(value = "access_token", alternate = {"token", "jwt", "accessToken", "access-token"})
+    public String access_token;
+
+    @SerializedName(value = "refresh_token", alternate = {"refreshToken", "refresh-token"})
+    public String refresh_token;
+
+    @SerializedName(value = "user_id", alternate = {"member_id", "id", "uid"})
+    public Integer user_id;
+
+    @SerializedName(value = "email", alternate = {"username", "account"})
+    public String account;
+
+    @SerializedName(value = "success", alternate = {"ok"})
+    public Boolean success;
+
+    // 方便調用的小工具
+    public String getTokenOrNull() { return access_token; }
+    public Integer getUserIdOrNull() { return user_id; }
 }

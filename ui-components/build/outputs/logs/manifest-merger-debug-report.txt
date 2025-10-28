@@ -1,16 +1,16 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml:2:13-83
-INJECTED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml:2:13-83
+ADDED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml:2:13-83
+INJECTED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml:2:13-83
 	package
-		INJECTED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml
+		INJECTED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml
 	xmlns:android
-		ADDED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml:2:23-81
+		ADDED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml:2:23-81
 uses-sdk
-INJECTED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml reason: use-sdk injection requested
-INJECTED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml
-INJECTED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml
+INJECTED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml reason: use-sdk injection requested
+INJECTED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml
+INJECTED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml
 	android:targetSdkVersion
-		INJECTED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml
+		INJECTED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml
 	android:minSdkVersion
-		INJECTED from C:\Users\User.DESKTOP-15LNM0S\Desktop\DrowsyGuard1-Rebuild-Face-Dictation\ui-components\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest6955308338332611832.xml
+		INJECTED from /Users/linziyang/Desktop/fmix/ui-components/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15600105294940813313.xml

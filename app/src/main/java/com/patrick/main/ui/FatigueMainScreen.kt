@@ -1,12 +1,15 @@
 package com.patrick.main.ui
 
+import android.content.Context
 import android.content.Intent
+import android.widget.Toast
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -109,7 +112,7 @@ fun FatigueMainScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        // ← 新增：你的頁面入口
+                        // ← 新增：你的頁面入口（不再硬寫 com.example…）
                         ExtraPagesBar()
                     }
                 }
@@ -141,18 +144,32 @@ private fun ExtraPagesBar() {
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Button(onClick = {
-            ctx.startActivity(Intent(ctx, com.example.drivesafe.HistoryActivity::class.java))
-        }) { Text("歷史") }
-
-        Button(onClick = {
-            ctx.startActivity(Intent(ctx, com.example.drivesafe.ChartActivity::class.java))
-        }) { Text("圖表") }
-
-        Button(onClick = {
-            ctx.startActivity(Intent(ctx, com.example.drivesafe.SettingsActivity::class.java))
-        }) { Text("設定") }
+        Button(onClick = { openByNames(ctx, "HistoryActivity") }) { Text("歷史") }
+        Button(onClick = { openByNames(ctx, "ChartActivity") }) { Text("圖表") }
+        Button(onClick = { openByNames(ctx, "SettingsActivity") }) { Text("設定") }
     }
+}
+
+/** 動態嘗試多個可能的 package，避免硬寫 com.example… 造成 Unresolved reference */
+private fun openByNames(ctx: Context, simpleName: String) {
+    val candidates = listOf(
+        "${ctx.packageName}.$simpleName",
+        "com.example.drivesafe.$simpleName",
+        "drivesafe.$simpleName",
+        "com.patrick.main.$simpleName",
+        "com.patrick.$simpleName",
+        "com.patrick.main.ui.$simpleName",
+    )
+    for (fqcn in candidates) {
+        try {
+            val clazz = Class.forName(fqcn)
+            ctx.startActivity(Intent(ctx, clazz))
+            return
+        } catch (_: ClassNotFoundException) {
+            // try next
+        }
+    }
+    Toast.makeText(ctx, "找不到 $simpleName，請確認類別的 package", Toast.LENGTH_SHORT).show()
 }
 
 @Composable

@@ -15,15 +15,17 @@ import com.example.drivesafe.BuildConfig;
 import com.example.drivesafe.db.AppDatabase;
 import com.example.drivesafe.db.FatigueDao;
 import com.example.drivesafe.db.FatigueRecord;
-import com.example.drivesafe.net.ApiClient;
-import com.example.drivesafe.net.ApiService;
-import com.example.drivesafe.net.FatigueDto;
-import com.example.drivesafe.net.TokenStore;
+
+import drivesafe.net.ApiClient;                // ← ApiClient 在 drivesafe.net
+import com.example.drivesafe.db.ApiService;   // ← Api 介面在 com.example.drivesafe.db
+import com.example.drivesafe.db.FatigueDto;   // ← DTO 也在 db
+import drivesafe.db.TokenStore;               // ← TokenStore 在 drivesafe.db
 
 import java.util.ArrayList;
 import java.util.List;
 
 import retrofit2.Response;
+
 
 /**
  * 將本機未同步紀錄上傳後端，成功後標記 synced=true 並寫回 serverId。

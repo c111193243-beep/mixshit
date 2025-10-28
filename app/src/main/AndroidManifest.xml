@@ -12,8 +12,8 @@
     <!-- Permissions -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:name=".DrowsyGuardApplication"
@@ -24,10 +24,10 @@
         android:supportsRtl="true"
         android:taskAffinity=""
         android:theme="@style/Theme.Material3.DayNight.NoActionBar"
-        android:usesCleartextTraffic="false"
+        android:usesCleartextTraffic="true"
         tools:ignore="AllowBackup">
 
-        <!-- 啟動優化初始化器 -->
+        <!-- Jetpack Startup 初始化器 -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
@@ -38,33 +38,37 @@
                 android:value="androidx.startup" />
         </provider>
 
-        <!-- 偵測首頁（保持為 Launcher） -->
+        <!-- 先登入頁（成為 Launcher） -->
         <activity
-            android:name="com.patrick.main.MainActivity"
-            android:exported="true"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+            android:name="drivesafe.LoginActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
 
+        <!-- 主流程頁（非 Launcher） -->
+        <activity
+            android:name="com.patrick.main.MainActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
             <!-- Notch 支援 -->
             <meta-data
                 android:name="android.notch_support"
                 android:value="true" />
         </activity>
 
-        <!-- 你的介面頁面（不是 Launcher） -->
-        <activity android:name="com.example.drivesafe.LoginActivity"            android:exported="false" />
-        <activity android:name="com.example.drivesafe.RegisterActivity"         android:exported="false" />
-        <activity android:name="com.example.drivesafe.ForgotPasswordActivity"   android:exported="false" />
-        <activity android:name="com.example.drivesafe.HistoryActivity"          android:exported="false" />
-        <activity android:name="com.example.drivesafe.ChartActivity"            android:exported="false" />
-        <activity android:name="com.example.drivesafe.SettingsActivity"         android:exported="false" />
-        <activity android:name="com.example.drivesafe.AdminActivity"            android:exported="false" />
-        <activity android:name="com.example.drivesafe.AccountManageActivity"    android:exported="false" />
-        <activity android:name="com.example.drivesafe.EditProfileActivity"      android:exported="false" />
-        <activity android:name="com.example.drivesafe.ProfileActivity"          android:exported="false" />
+        <!-- 其餘頁面（非 Launcher） -->
+        <activity android:name="drivesafe.RegisterActivity"        android:exported="false" />
+        <activity android:name="drivesafe.ForgotPasswordActivity"  android:exported="false" />
+        <activity android:name="drivesafe.HistoryActivity"         android:exported="false" />
+        <activity android:name="drivesafe.ChartActivity"           android:exported="false" />
+        <activity android:name="drivesafe.SettingsActivity"        android:exported="false" />
+        <activity android:name="drivesafe.AdminActivity"           android:exported="false" />
+        <activity android:name="drivesafe.AccountManageActivity"   android:exported="false" />
+        <activity android:name="drivesafe.EditProfileActivity"     android:exported="false" />
+        <activity android:name="drivesafe.ProfileActivity"         android:exported="false" />
 
     </application>
 </manifest>

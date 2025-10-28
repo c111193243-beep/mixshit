@@ -15,6 +15,8 @@ import android.view.View;
 import android.widget.DatePicker;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.drivesafe.R;
+import com.example.drivesafe.BuildConfig;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
@@ -24,10 +26,10 @@ import androidx.core.content.ContextCompat;
 import com.example.drivesafe.db.AppDatabase;
 import com.example.drivesafe.db.FatigueDao;
 import com.example.drivesafe.db.FatigueRecord;
-import com.example.drivesafe.net.ApiClient;
-import com.example.drivesafe.net.ApiService;
-import com.example.drivesafe.net.FatigueDto;
-import com.example.drivesafe.net.TokenStore;
+import drivesafe.net.ApiClient;              // ← 修正這行
+import com.example.drivesafe.db.ApiService;
+import com.example.drivesafe.db.FatigueDto;
+import drivesafe.db.TokenStore;              // 你已經改到這裡，OK
 import com.github.mikephil.charting.charts.LineChart;
 import com.github.mikephil.charting.components.Legend;
 import com.github.mikephil.charting.components.XAxis;
@@ -49,6 +51,7 @@ import java.util.Locale;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
 
 public class ChartActivity extends AppCompatActivity {
 

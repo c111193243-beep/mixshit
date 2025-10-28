@@ -11,12 +11,19 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.drivesafe.net.ApiClient;
-import com.example.drivesafe.net.ApiService;
-import com.example.drivesafe.net.LoginReq;
-import com.example.drivesafe.net.LoginResp;
-import com.example.drivesafe.net.MemberDto;
-import com.example.drivesafe.net.TokenStore;
+import com.example.drivesafe.R;
+import com.example.drivesafe.BuildConfig;
+import com.patrick.main.MainActivity;
+
+import drivesafe.net.ApiClient;
+import com.example.drivesafe.db.ApiService;
+import com.example.drivesafe.db.LoginReq;
+import com.example.drivesafe.db.LoginResp;
+import com.example.drivesafe.db.MemberDto;
+import drivesafe.db.TokenStore;
+// 若有用到預設偏好實作，取消下一行的註解：
+// import drivesafe.db.PrefsTokenStore;
+
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.textfield.TextInputEditText;

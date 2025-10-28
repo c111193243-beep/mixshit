@@ -1,10 +1,17 @@
-﻿.gradle/
-**/build/
-local.properties
+# OS / IDE
+.DS_Store
 *.iml
 .idea/
-captures/
-.externalNativeBuild/
+.gradle/
+
+# Android build
+/build/
+/*/build/
 .cxx/
-.DS_Store
-Thumbs.db
+.externalNativeBuild/
+
+# Local config
+local.properties
+
+# Misc
+captures/

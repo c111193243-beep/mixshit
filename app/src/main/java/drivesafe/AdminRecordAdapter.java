@@ -1,4 +1,4 @@
-package drivesafe;
+package drivesafe.admin;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -48,7 +48,7 @@ public class AdminRecordAdapter extends RecyclerView.Adapter<AdminRecordAdapter.
     @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_admin_record, parent, false); // ✅ 修正名稱
+                .inflate(R.layout.item_admin_record, parent, false);
         return new VH(v);
     }
 
@@ -59,7 +59,6 @@ public class AdminRecordAdapter extends RecyclerView.Adapter<AdminRecordAdapter.
         long ts = r.effectiveTime();
         h.tvDate.setText(fmt.format(new Date(ts)));
 
-        // 例：ID 1 • Score 7.0 • HIGH • Note8
         String meta = String.format(
                 Locale.getDefault(),
                 "ID %d • Score %.1f%s%s",

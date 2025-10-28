@@ -1,7 +1,8 @@
-package com.example.drivesafe.db;
-
+package drivesafe.net;
 
 import java.util.concurrent.TimeUnit;
+
+import drivesafe.db.TokenStore;
 
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
@@ -13,15 +14,12 @@ import retrofit2.converter.gson.GsonConverterFactory;
 /** 建立並回傳 Retrofit；呼叫端用 .create(ApiService.class) 取得介面 */
 public class ApiClient {
 
-    // ---- Plain Retrofit（不自動加 Authorization）----
     private static Retrofit retrofit;
     private static String lastBaseUrl;
 
-    // ---- Authed Retrofit（自動加 Authorization）----
     private static Retrofit authedRetrofit;
     private static String lastAuthedBaseUrl;
 
-    /** 一般用：不自動帶 Authorization header */
     public static Retrofit get(String baseUrl) {
         if (retrofit == null || lastBaseUrl == null || !lastBaseUrl.equals(baseUrl)) {
             retrofit = buildRetrofit(baseUrl, buildOkHttp(false, null));
@@ -30,7 +28,6 @@ public class ApiClient {
         return retrofit;
     }
 
-    /** 自動帶 Authorization：會從 TokenStore 取 token，每次請求若有 token 就加上 Bearer */
     public static Retrofit getAuthed(String baseUrl, final TokenStore tokenStore) {
         if (authedRetrofit == null || lastAuthedBaseUrl == null || !lastAuthedBaseUrl.equals(baseUrl)) {
             authedRetrofit = buildRetrofit(baseUrl, buildOkHttp(true, tokenStore));
@@ -39,15 +36,13 @@ public class ApiClient {
         return authedRetrofit;
     }
 
-    // 方便用法：直接要 Service
     public static <T> T create(String baseUrl, Class<T> service) {
         return get(baseUrl).create(service);
     }
+
     public static <T> T createAuthed(String baseUrl, TokenStore tokenStore, Class<T> service) {
         return getAuthed(baseUrl, tokenStore).create(service);
     }
-
-    // ---- Helpers ----
 
     private static Retrofit buildRetrofit(String baseUrl, OkHttpClient ok) {
         return new Retrofit.Builder()
@@ -79,7 +74,6 @@ public class ApiClient {
             };
             b.addInterceptor(auth);
         }
-
         return b.build();
     }
 

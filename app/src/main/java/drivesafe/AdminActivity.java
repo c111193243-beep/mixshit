@@ -17,10 +17,12 @@ import androidx.lifecycle.LiveData;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.drivesafe.admin.AdminRecordAdapter;
+import drivesafe.admin.AdminRecordAdapter;          // ← 修正路徑
 import com.example.drivesafe.db.AppDatabase;
 import com.example.drivesafe.db.FatigueDao;
 import com.example.drivesafe.db.FatigueRecord;
+import com.example.drivesafe.R;                      // ← 建議加上，避免 R 未解析
+
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 
@@ -34,6 +36,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
 
 public class AdminActivity extends AppCompatActivity implements AdminRecordAdapter.Listener {
 

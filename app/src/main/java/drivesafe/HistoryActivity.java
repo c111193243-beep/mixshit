@@ -8,6 +8,8 @@ import android.view.View;
 import android.widget.DatePicker;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.example.drivesafe.R;
+import com.example.drivesafe.BuildConfig;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -20,13 +22,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.drivesafe.db.AppDatabase;
 import com.example.drivesafe.db.FatigueDao;
 import com.example.drivesafe.db.FatigueRecord;
-import com.example.drivesafe.net.ApiClient;
-import com.example.drivesafe.net.ApiService;
-import com.example.drivesafe.net.DrivingRecordDto;
-import com.example.drivesafe.net.FatigueDto;
-import com.example.drivesafe.net.MemberDto;
-import com.example.drivesafe.net.TokenStore;
-import com.example.drivesafe.ui.FatigueAdapter;
+
+import drivesafe.net.ApiClient;                 // ← 修正
+import com.example.drivesafe.db.ApiService;    // ← 修正
+import com.example.drivesafe.db.DrivingRecordDto; // ← 修正
+import com.example.drivesafe.db.FatigueDto;    // ← 修正
+import com.example.drivesafe.db.MemberDto;     // ← 修正
+import drivesafe.db.TokenStore;                // ← 修正
+
+import drivesafe.FatigueAdapter;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
@@ -44,6 +48,7 @@ import java.util.concurrent.Executors;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
 
 public class HistoryActivity extends AppCompatActivity {
 
