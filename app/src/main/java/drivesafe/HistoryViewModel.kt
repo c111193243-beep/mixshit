@@ -1,0 +1,4 @@
+package drivesafe
+
+class HistoryViewModel {
+}
